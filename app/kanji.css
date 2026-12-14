@@ -1,0 +1,13 @@
+.kanji-card {
+  max-width: 560px;
+  margin: 24px auto 0;
+  text-align: center;
+}
+
+.kanji-card p {
+  margin: 4px 0;
+}
+
+.kanji-char {
+  font-size: 4rem;
+}

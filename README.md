@@ -13,3 +13,4 @@
 
 ## 生成AIの使用について
 コードの作成に生成AI（Claude）を使いました。
+- Web API: [kanjiapi.dev](https://kanjiapi.dev/) 
