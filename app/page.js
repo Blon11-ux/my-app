@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { createTask, studiedMinutes, progressPercent } from "../lib/study";
+import TaskTimer from "./TaskTimer";
 import "./page.css";
 
 export default function Home() {
@@ -9,6 +10,7 @@ export default function Home() {
   const [title, setTitle] = useState("");
   const [minutes, setMinutes] = useState("30");
   const [goal, setGoal] = useState(120);
+  const [activeId, setActiveId] = useState(null);
 
   const studied = studiedMinutes(tasks);
   const percent = progressPercent(tasks, goal);
@@ -24,11 +26,24 @@ export default function Home() {
 
   function toggleTask(id) {
     setTasks(tasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
+    if (activeId === id) setActiveId(null);
   }
 
   function deleteTask(id) {
     setTasks(tasks.filter((t) => t.id !== id));
+    if (activeId === id) setActiveId(null);
   }
+
+  function toggleTimer(id) {
+    setActiveId(activeId === id ? null : id);
+  }
+
+  const finishTask = useCallback((id) => {
+    setTasks((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, done: true } : t))
+    );
+    setActiveId(null);
+  }, []);
 
   return (
     <main className="container">
@@ -86,6 +101,15 @@ export default function Home() {
                 {task.title} ({task.minutes} min)
               </span>
             </label>
+            {!task.done && (
+              <TaskTimer
+                id={task.id}
+                minutes={task.minutes}
+                running={activeId === task.id}
+                onToggle={toggleTimer}
+                onFinish={finishTask}
+              />
+            )}
             <button onClick={() => deleteTask(task.id)}>Delete</button>
           </li>
         ))}
