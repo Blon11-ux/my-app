@@ -10,6 +10,10 @@ export default function Home() {
   const [minutes, setMinutes] = useState("30");
   const [goal, setGoal] = useState(120);
 
+  const studied = studiedMinutes(tasks);
+  const percent = progressPercent(tasks, goal);
+  const remaining = Math.max(0, goal - studied);
+
   function addTask(e) {
     e.preventDefault();
     const task = createTask(title, minutes);
@@ -31,7 +35,7 @@ export default function Home() {
       <h1>Study Tracker</h1>
 
       <label>
-        Daily goal (minutes)
+        Daily goal (minutes){" "}
         <input
           type="number"
           min="1"
@@ -40,10 +44,17 @@ export default function Home() {
         />
       </label>
 
-      <progress value={progressPercent(tasks, goal)} max="100" />
+      <progress value={percent} max="100" />
       <p>
-        {studiedMinutes(tasks)} / {goal} min ({progressPercent(tasks, goal)}%)
+        {studied} / {goal} min ({percent}%)
       </p>
+      {goal > 0 && (
+        <p>
+          {remaining === 0
+            ? "Goal reached! Great work 🎉"
+            : `${remaining} min to go`}
+        </p>
+      )}
 
       <form onSubmit={addTask}>
         <input
