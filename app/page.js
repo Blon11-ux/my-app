@@ -9,6 +9,7 @@ export default function Home() {
   const [tasks, setTasks] = useState([]);
   const [title, setTitle] = useState("");
   const [minutes, setMinutes] = useState("30");
+  const [unit, setUnit] = useState(1);
   const [goal, setGoal] = useState(120);
   const [activeId, setActiveId] = useState(null);
 
@@ -18,7 +19,7 @@ export default function Home() {
 
   function addTask(e) {
     e.preventDefault();
-    const task = createTask(title, minutes);
+    const task = createTask(title, Number(minutes) * unit);
     if (!task) return;
     setTasks([...tasks, task]);
     setTitle("");
@@ -79,12 +80,26 @@ export default function Home() {
           onChange={(e) => setTitle(e.target.value)}
         />
         <input
-          aria-label="時間（分）"
+          aria-label="時間"
           type="number"
-          min="1"
+          min="0"
+          step="any"
           value={minutes}
           onChange={(e) => setMinutes(e.target.value)}
         />
+        <select
+          aria-label="単位"
+          value={unit}
+          onChange={(e) => {
+            const next = Number(e.target.value);
+            setUnit(next);
+            setMinutes(next === 60 ? "1" : "30");
+          }}
+        >
+          <option value={1}>分</option>
+          <option value={60}>時間</option>
+        </select>
+
         <button type="submit">追加</button>
       </form>
 
