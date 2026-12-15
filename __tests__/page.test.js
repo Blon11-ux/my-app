@@ -2,26 +2,26 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import Home from "../app/page";
 
 function addTask(name) {
-  fireEvent.change(screen.getByLabelText("Task name"), {
+  fireEvent.change(screen.getByLabelText("タスク名"), {
     target: { value: name },
   });
-  fireEvent.click(screen.getByRole("button", { name: "Add" }));
+  fireEvent.click(screen.getByRole("button", { name: "追加" }));
 }
 
-test("shows the title", () => {
+test("タイトルが表示される", () => {
   render(<Home />);
-  expect(screen.getByText("Study Tracker")).toBeInTheDocument();
+  expect(screen.getByText("勉強トラッカー")).toBeInTheDocument();
 });
 
-test("adds a task", () => {
+test("タスクを追加できる", () => {
   render(<Home />);
-  addTask("Japanese");
-  expect(screen.getByText("Japanese (30 min)")).toBeInTheDocument();
+  addTask("日本語");
+  expect(screen.getByText("日本語（30分）")).toBeInTheDocument();
 });
 
-test("updates progress when a task is checked", () => {
+test("チェックすると進捗が増える", () => {
   render(<Home />);
-  addTask("Coding");
+  addTask("コーディング");
   fireEvent.click(screen.getByRole("checkbox"));
-  expect(screen.getByText("30 / 120 min (25%)")).toBeInTheDocument();
+  expect(screen.getByText("30 / 120 分（25%）")).toBeInTheDocument();
 });

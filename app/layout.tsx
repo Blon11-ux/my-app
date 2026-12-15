@@ -2,7 +2,7 @@ import "./globals.css";
 import DailyKanji from "./DailyKanji";
 
 export const metadata = {
-  title: "Study Tracker",
+  title: "勉強トラッカー",
 };
 
 export default function RootLayout({
@@ -11,7 +11,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="ja">
       <body>
         <DailyKanji />
         {children}

@@ -28,7 +28,7 @@ export default function TaskTimer({ id, minutes, running, onToggle, onFinish }) 
   return (
     <span className="timer">
       {formatTime(seconds)}
-      <button onClick={() => onToggle(id)}>{running ? "Pause" : "Start"}</button>
+      <button onClick={() => onToggle(id)}>{running ? "一時停止" : "スタート"}</button>
     </span>
   );
 }

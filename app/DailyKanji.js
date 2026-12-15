@@ -17,8 +17,8 @@ export default function DailyKanji() {
       .catch(() => setFailed(true));
   }, []);
 
-  if (failed) return <p className="kanji-card">Kanji unavailable</p>;
-  if (!data) return <p className="kanji-card">Loading kanji...</p>;
+  if (failed) return <p className="kanji-card">漢字を読み込めませんでした</p>;
+  if (!data) return <p className="kanji-card">読み込み中....</p>;
 
   return (
     <section className="kanji-card">

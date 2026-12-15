@@ -47,10 +47,10 @@ export default function Home() {
 
   return (
     <main className="container">
-      <h1>Study Tracker</h1>
+      <h1>勉強トラッカー</h1>
 
       <label>
-        Daily goal (minutes){" "}
+        1日の目標（分）{" "}
         <input
           type="number"
           min="1"
@@ -61,31 +61,31 @@ export default function Home() {
 
       <progress value={percent} max="100" />
       <p>
-        {studied} / {goal} min ({percent}%)
+        {studied} / {goal} 分（{percent}%）
       </p>
       {goal > 0 && (
         <p>
           {remaining === 0
-            ? "Goal reached! Great work 🎉"
-            : `${remaining} min to go`}
+            ? "目標達成！お疲れさまでした 🎉"
+            : `あと${remaining}分`}
         </p>
       )}
 
       <form onSubmit={addTask}>
         <input
-          aria-label="Task name"
-          placeholder="What will you study?"
+          aria-label="タスク名"
+          placeholder="何を勉強しますか？"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
         <input
-          aria-label="Minutes"
+          aria-label="時間（分）"
           type="number"
           min="1"
           value={minutes}
           onChange={(e) => setMinutes(e.target.value)}
         />
-        <button type="submit">Add</button>
+        <button type="submit">追加</button>
       </form>
 
       <ul>
@@ -98,7 +98,7 @@ export default function Home() {
                 onChange={() => toggleTask(task.id)}
               />
               <span className={task.done ? "done" : ""}>
-                {task.title} ({task.minutes} min)
+                {task.title}（{task.minutes}分）
               </span>
             </label>
             {!task.done && (
@@ -110,7 +110,7 @@ export default function Home() {
                 onFinish={finishTask}
               />
             )}
-            <button onClick={() => deleteTask(task.id)}>Delete</button>
+            <button onClick={() => deleteTask(task.id)}>削除</button>
           </li>
         ))}
       </ul>
